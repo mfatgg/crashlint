@@ -30,5 +30,14 @@ class StatesTest(unittest.TestCase):
         self.assertIn({"a": b"1", "b": b"2"}, [s[0] for s in states])
 
 
+class MomentsTest(unittest.TestCase):
+    def test_no_limit_keeps_all(self):
+        self.assertEqual(backupcut.moments(5, 0), [0, 1, 2, 3, 4])
+
+    def test_limit_keeps_both_ends(self):
+        chosen = backupcut.moments(101, 5)
+        self.assertEqual(chosen, [0, 25, 50, 75, 100])
+
+
 if __name__ == "__main__":
     unittest.main()

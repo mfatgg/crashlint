@@ -42,24 +42,38 @@ def mixed(early, late, split):
     return files, set(late[1]), modes
 
 
-def backup_states(all_views, model):
-    """Yield (t1, t2, split, state); t counts ops already applied."""
-    for t1, early in enumerate(all_views):
+def moments(count, limit):
+    """At most LIMIT moments out of COUNT, evenly spread, both ends kept."""
+    if limit <= 0 or count <= limit:
+        return list(range(count))
+    step = (count - 1) / (limit - 1)
+    return sorted({round(k * step) for k in range(limit)})
+
+
+def backup_states(all_views, model, limit=0):
+    """Yield (t1, t2, split, state); t counts ops already applied.
+
+    The copy model is quadratic in the number of moments; LIMIT thins them
+    out for long traces (0 = all)."""
+    chosen = moments(len(all_views), limit if model == "copy" else 0)
+    for t1 in chosen:
+        early = all_views[t1]
         yield t1, t1, "", early
         if model == "snapshot":
             continue
-        for t2 in range(t1 + 1, len(all_views)):
+        for t2 in (t for t in chosen if t > t1):
             late = all_views[t2]
             names = sorted(set(early[0]) | set(late[0]))
             for split in names[1:]:
                 yield t1, t2, split, mixed(early, late, split)
 
 
-def explore(all_views, model, checker, scratch, initial_modes, verdicts):
+def explore(all_views, model, checker, scratch, initial_modes, verdicts,
+            limit=0):
     """Return (distinct states, [(t1, t2, split)] of rejected ones)."""
     seen = set()
     failures = []
-    for t1, t2, split, state in backup_states(all_views, model):
+    for t1, t2, split, state in backup_states(all_views, model, limit):
         key = powercut.state_key(state[0], state[1])
         if key in seen:
             continue
@@ -82,6 +96,9 @@ def main(argv=None):
     parser.add_argument("-c", "--check", required=True,
                         help="shell command run in each state; exit 0 = fine")
     parser.add_argument("-t", "--timeout", type=float, default=60)
+    parser.add_argument("-m", "--moments", type=int, default=0,
+                        help="copy model: use at most this many read moments, "
+                             "evenly spread (0 = all)")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
@@ -108,7 +125,7 @@ def main(argv=None):
             return 2
         for model in MODELS:
             tested, failures = explore(all_views, model, args.check, scratch,
-                                       initial_modes, verdicts)
+                                       initial_modes, verdicts, args.moments)
             print(f"model {model}: {tested} distinct states, "
                   f"{len(failures)} rejected")
             for t1, t2, split in failures[:4]:

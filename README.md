@@ -12,7 +12,7 @@ Needs Linux, strace and Python 3 (standard library only).
     python3 powercut.py  -w DIR -c 'CHECK' -- command [args]   # power cut after every write
     python3 backupcut.py -w DIR -c 'CHECK' -- command [args]   # live backup of DIR
     python3 crashlint.py -w DIR -- command [args]              # quick lint, no replay
-    python3 -m unittest                                        # 24 tests
+    python3 -m unittest                                        # 26 tests
 
 `DIR` is the data folder as it is before the run. `CHECK` is a shell command
 run inside a copy of each state; exit status 0 means the state is fine.
@@ -34,6 +34,10 @@ power could fail, the folder states a file system may leave.
   operations may be missing (`-k`).
 - Torn writes: a write is cut into 4 KiB pieces and power may fail between
   them (`-T`, 0 switches it off).
+- Model `kill` (opt-in: `-M kill`, or `-M ext4,strict,kill`): the process is
+  killed and the kernel lives. Nothing unsynced is lost, but the run stops
+  after any write, and a large write may stop between two 4 KiB pieces.
+  This is the container restart and the out-of-memory kill.
 
 If the checker rejects the final state without any power cut, the tool
 stops: then the model cannot rebuild what the program did, or the checker
@@ -51,6 +55,8 @@ reads the files one after another.
 - Model `snapshot`: all files at the same moment (LVM, ZFS, btrfs snapshot).
 - Model `copy`: files in name order; those before a split point are read at
   one moment, the rest at a later one (rsync, restic, tar, a sync client).
+  The number of states is quadratic in the length of the trace; `-m N`
+  thins the read moments out to N.
 
 First results: SQLite in WAL mode with a checkpoint 54 of 340 copy states
 corrupt, SQLite with a rollback journal and a large update 26 of 136,
