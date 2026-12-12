@@ -1,0 +1,47 @@
+## U-Boot environment, one copy (fw_setenv, slot switch)
+2 operations recorded
+model ext4: 2 distinct states, 0 rejected
+model strict: 2 distinct states, 0 rejected
+
+## U-Boot environment, two copies (redundant)
+2 operations recorded
+model ext4: 2 distinct states, 0 rejected
+model strict: 2 distinct states, 0 rejected
+
+## U-Boot environment, one copy, change on the second 4 KiB page
+2 operations recorded
+model ext4: 4 distinct states, 2 rejected
+  power cut after 'write uboot.env [0..4096)', not on disk: nothing
+  power cut after 'write uboot.env [4096..8192)', not on disk: nothing
+model strict: 4 distinct states, 2 rejected
+  power cut after 'write uboot.env [0..4096)', not on disk: nothing
+  power cut after 'write uboot.env [4096..8192)', not on disk: nothing
+
+## U-Boot environment, two copies, change on the second 4 KiB page
+2 operations recorded
+model ext4: 5 distinct states, 0 rejected
+model strict: 5 distinct states, 0 rejected
+
+## GRUB environment block (grub-editenv, slot switch)
+3 operations recorded
+model ext4: 3 distinct states, 1 rejected
+  power cut after 'truncate grubenv to 0', not on disk: nothing
+model strict: 3 distinct states, 1 rejected
+  power cut after 'truncate grubenv to 0', not on disk: nothing
+
+## dropbearkey host key (first boot); ok = no key file, or a key that loads
+9 operations recorded
+model ext4: 7 distinct states, 0 rejected
+model strict: 9 distinct states, 0 rejected
+
+## Mosquitto retained message, saved at shutdown; ok = broker starts and has the old or new value
+4 operations recorded
+model ext4: 4 distinct states, 0 rejected
+model strict: 4 distinct states, 0 rejected
+
+## Node-RED deploy (flows file); ok = flows file parses and holds the old or new flow
+warning: copy_file_range on nr/.flows.json.backup is not modelled
+6 operations recorded
+model ext4: 5 distinct states, 0 rejected
+model strict: 8 distinct states, 0 rejected
+
