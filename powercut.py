@@ -328,6 +328,10 @@ def torn_tails(unit, limit=8):
 def drop_sets(ops, end, model, bound):
     """Yield the sets of operation indexes that may be missing after a
     power cut right after ops[end]."""
+    if model == "kill":
+        # the process dies, the kernel lives: every finished write stays
+        yield frozenset()
+        return
     durable = durable_flags(ops, end, model)
     entries = [k for k in range(end + 1)
                if ops[k].kind in ENTRY_KINDS and not durable[k]]
@@ -487,6 +491,10 @@ def main(argv=None):
     parser.add_argument("-T", "--tear", type=int, default=4096,
                         help="split writes into pieces of this many bytes, so "
                              "that a write can be half on disk (0 = off)")
+    parser.add_argument("-M", "--models",
+                        default=os.environ.get("POWERCUT_MODELS", ",".join(MODELS)),
+                        help="comma-separated: ext4, strict, kill (kill = the "
+                             "process is killed, nothing unsynced is lost)")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
@@ -512,7 +520,7 @@ def main(argv=None):
             print("the checker rejects the final state without any power cut; "
                   "fix the checker or the model first")
             return 2
-        for model in MODELS:
+        for model in args.models.split(","):
             tested, failures = explore(ops, initial_files, initial_inodes,
                                        initial_dirs, model, args.bound,
                                        args.check, scratch, initial_modes)
