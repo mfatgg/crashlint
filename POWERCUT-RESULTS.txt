@@ -1,0 +1,133 @@
+## control: Python json.dump to open(path,'w')
+2 operations recorded
+model ext4: 4 distinct states, 1 rejected
+  power cut after 'truncate conf.json to 0', not on disk: nothing
+model strict: 4 distinct states, 1 rejected
+  power cut after 'truncate conf.json to 0', not on disk: nothing
+
+## control: Python tmp + fsync + replace + dir fsync
+5 operations recorded
+model ext4: 4 distinct states, 0 rejected
+model strict: 4 distinct states, 0 rejected
+
+## sed -i (config edit in a script)
+3 operations recorded
+model ext4: 4 distinct states, 0 rejected
+model strict: 5 distinct states, 1 rejected
+  power cut after 'rename sedkykwPh -> conf', not on disk: write sedkykwPh [0..4)
+
+## vim :wq
+15 operations recorded
+model ext4: 11 distinct states, 1 rejected
+  power cut after 'truncate conf to 0', not on disk: nothing
+model strict: 20 distinct states, 2 rejected
+  power cut after 'truncate conf to 0', not on disk: nothing
+  power cut after 'truncate conf to 0', not on disk: unlink .conf.swpx
+
+## sqlite3 insert, rollback journal
+16 operations recorded
+model ext4: 13 distinct states, 0 rejected
+model strict: 13 distinct states, 0 rejected
+
+## sqlite3 insert, WAL
+warning: mmap on db-shm is not modelled
+32 operations recorded
+model ext4: 31 distinct states, 0 rejected
+model strict: 35 distinct states, 0 rejected
+
+## git commit
+30 operations recorded
+model ext4: 252 distinct states, 147 rejected
+  power cut after 'link .git/objects/fd/tmp_obj_TllIY9 -> .git/objects/fd/43cc879db368e808a98b81005d6f21a8852a15', not on disk: write .git/objects/fd/tmp_obj_TllIY9 [0..46)
+  power cut after 'unlink .git/objects/fd/tmp_obj_TllIY9', not on disk: write .git/objects/fd/tmp_obj_TllIY9 [0..46)
+  power cut after 'write .git/index.lock [0..109)', not on disk: write .git/objects/fd/tmp_obj_TllIY9 [0..46); unlink .git/objects/fd/tmp_obj_TllIY9
+  power cut after 'write .git/index.lock [0..109)', not on disk: write .git/objects/fd/tmp_obj_TllIY9 [0..46)
+model strict: 1921 distinct states, 971 rejected
+  power cut after 'link .git/objects/fd/tmp_obj_TllIY9 -> .git/objects/fd/43cc879db368e808a98b81005d6f21a8852a15', not on disk: write .git/objects/fd/tmp_obj_TllIY9 [0..46)
+  power cut after 'link .git/objects/fd/tmp_obj_TllIY9 -> .git/objects/fd/43cc879db368e808a98b81005d6f21a8852a15', not on disk: creat .git/index.lock; write .git/objects/fd/tmp_obj_TllIY9 [0..46)
+  power cut after 'link .git/objects/fd/tmp_obj_TllIY9 -> .git/objects/fd/43cc879db368e808a98b81005d6f21a8852a15', not on disk: mkdir .git/objects/fd; write .git/objects/fd/tmp_obj_TllIY9 [0..46)
+  power cut after 'unlink .git/objects/fd/tmp_obj_TllIY9', not on disk: write .git/objects/fd/tmp_obj_TllIY9 [0..46)
+
+## ssh-keygen host key (first boot); ok = no key file, or a key that loads
+4 operations recorded
+model ext4: 7 distinct states, 3 rejected
+  power cut after 'creat k', not on disk: nothing
+  power cut after 'creat k.pub', not on disk: write k [0..432)
+  power cut after 'write k.pub [0..116)', not on disk: write k [0..432)
+model strict: 9 distinct states, 3 rejected
+  power cut after 'creat k', not on disk: nothing
+  power cut after 'creat k.pub', not on disk: write k [0..432)
+  power cut after 'write k.pub [0..116)', not on disk: write k [0..432)
+
+## systemd-machine-id-setup; ok = no or empty file (systemd then starts as first boot), or 32 hex digits
+5 operations recorded
+model ext4: 3 distinct states, 0 rejected
+model strict: 3 distinct states, 0 rejected
+
+## logrotate state file; ok = logrotate accepts its state
+6 operations recorded
+model ext4: 5 distinct states, 0 rejected
+model strict: 12 distinct states, 0 rejected
+
+## alsactl store; ok = old state or a file ending in a closing brace
+5 operations recorded
+model ext4: 6 distinct states, 0 rejected
+model strict: 9 distinct states, 3 rejected
+  power cut after 'rename asound.state.new -> asound.state', not on disk: write asound.state.new [0..4096); write asound.state.new [4096..8192); write asound.state.new [8192..9302)
+  power cut after 'rename asound.state.new -> asound.state', not on disk: write asound.state.new [4096..8192); write asound.state.new [8192..9302)
+  power cut after 'rename asound.state.new -> asound.state', not on disk: write asound.state.new [8192..9302)
+
+## duckdb insert
+10 operations recorded
+model ext4: 11 distinct states, 4 rejected
+  power cut after 'write db [12288..16384)', not on disk: nothing
+  power cut after 'write db [20480..24576)', not on disk: nothing
+  power cut after 'write db [24576..28672)', not on disk: nothing
+  power cut after 'write db [28672..32768)', not on disk: nothing
+model strict: 11 distinct states, 4 rejected
+  power cut after 'write db [12288..16384)', not on disk: nothing
+  power cut after 'write db [20480..24576)', not on disk: nothing
+  power cut after 'write db [24576..28672)', not on disk: nothing
+  power cut after 'write db [28672..32768)', not on disk: nothing
+
+## Python dbm.dumb store
+7 operations recorded
+model ext4: 24 distinct states, 10 rejected
+  power cut after 'rename s.dir -> s.bak', not on disk: write s.dat [0..1); write s.dat [1..513)
+  power cut after 'rename s.dir -> s.bak', not on disk: write s.dat [0..1); write s.dat [1..513); write s.dir [12..26)
+  power cut after 'rename s.dir -> s.bak', not on disk: nothing
+  power cut after 'rename s.dir -> s.bak', not on disk: write s.dir [12..26)
+model strict: 26 distinct states, 12 rejected
+  power cut after 'rename s.dir -> s.bak', not on disk: nothing
+  power cut after 'rename s.dir -> s.bak', not on disk: write s.dat [0..1); write s.dat [1..513)
+  power cut after 'rename s.dir -> s.bak', not on disk: write s.dir [12..26)
+  power cut after 'rename s.dir -> s.bak', not on disk: write s.dat [0..1); write s.dat [1..513); write s.dir [12..26)
+
+## Python shelve (default backend)
+warning: mmap on s-shm is not modelled
+31 operations recorded
+model ext4: 115 distinct states, 9 rejected
+  power cut after 'write s [4096..8192)', not on disk: nothing
+  power cut after 'write s [4096..8192)', not on disk: write s-shm [4095..4096); write s-shm [8191..8192); write s-shm [12287..12288); write s-shm [16383..16384); write s-shm [20479..20480); write s-shm [24575..24576); write s-shm [28671..28672); write s-shm [32767..32768)
+  power cut after 'write s [4096..8192)', not on disk: write s-shm [8191..8192); write s-shm [12287..12288); write s-shm [16383..16384); write s-shm [20479..20480); write s-shm [24575..24576); write s-shm [28671..28672); write s-shm [32767..32768)
+  power cut after 'write s [4096..8192)', not on disk: write s-shm [12287..12288); write s-shm [16383..16384); write s-shm [20479..20480); write s-shm [24575..24576); write s-shm [28671..28672); write s-shm [32767..32768)
+model strict: 127 distinct states, 9 rejected
+  power cut after 'write s [4096..8192)', not on disk: nothing
+  power cut after 'write s [4096..8192)', not on disk: write s-shm [4095..4096); write s-shm [8191..8192); write s-shm [12287..12288); write s-shm [16383..16384); write s-shm [20479..20480); write s-shm [24575..24576); write s-shm [28671..28672); write s-shm [32767..32768)
+  power cut after 'write s [4096..8192)', not on disk: write s-shm [8191..8192); write s-shm [12287..12288); write s-shm [16383..16384); write s-shm [20479..20480); write s-shm [24575..24576); write s-shm [28671..28672); write s-shm [32767..32768)
+  power cut after 'write s [4096..8192)', not on disk: write s-shm [12287..12288); write s-shm [16383..16384); write s-shm [20479..20480); write s-shm [24575..24576); write s-shm [28671..28672); write s-shm [32767..32768)
+
+## Python pickle.dump to open(path,'wb')
+2 operations recorded
+model ext4: 3 distinct states, 1 rejected
+  power cut after 'truncate state.pkl to 0', not on disk: nothing
+model strict: 3 distinct states, 1 rejected
+  power cut after 'truncate state.pkl to 0', not on disk: nothing
+
+## Node fs.writeFileSync JSON
+2 operations recorded
+model ext4: 4 distinct states, 1 rejected
+  power cut after 'truncate conf.json to 0', not on disk: nothing
+model strict: 4 distinct states, 1 rejected
+  power cut after 'truncate conf.json to 0', not on disk: nothing
+

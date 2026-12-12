@@ -1,0 +1,66 @@
+## git config --file; ok = git can list the file and a is 1 or 2
+4 operations recorded
+model ext4: 5 distinct states, 0 rejected
+model strict: 7 distinct states, 2 rejected
+  power cut after 'rename conf.lock -> conf', not on disk: write conf.lock [0..4); write conf.lock [4..11)
+  power cut after 'rename conf.lock -> conf', not on disk: write conf.lock [4..11)
+
+## npm config set (userconfig); ok = fund=true or fund=false in the file
+25 operations recorded
+model ext4: 94 distinct states, 16 rejected
+  power cut after 'truncate npmrc to 0', not on disk: write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [0..110); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [110..134); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [134..161); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [161..265); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [265..352); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [352..438); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [438..500); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [500..542); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [542..663); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [663..789); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [789..911); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [911..952); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [952..986)
+  power cut after 'truncate npmrc to 0', not on disk: nothing
+  power cut after 'truncate npmrc to 0', not on disk: write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [110..134); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [134..161); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [161..265); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [265..352); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [352..438); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [438..500); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [500..542); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [542..663); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [663..789); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [789..911); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [911..952); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [952..986)
+  power cut after 'truncate npmrc to 0', not on disk: write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [134..161); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [161..265); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [265..352); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [352..438); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [438..500); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [500..542); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [542..663); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [663..789); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [789..911); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [911..952); write .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log [952..986)
+model strict: 198 distinct states, 47 rejected
+  power cut after 'truncate npmrc to 0', not on disk: nothing
+  power cut after 'truncate npmrc to 0', not on disk: mkdir .npm
+  power cut after 'truncate npmrc to 0', not on disk: mkdir .npm/_logs
+  power cut after 'truncate npmrc to 0', not on disk: creat .npm/_logs/2026-12-11T23_15_55_333Z-debug-0.log
+
+## pip config set; ok = timeout 10 or 60 in the file
+2 operations recorded
+model ext4: 3 distinct states, 1 rejected
+  power cut after 'truncate .config/pip/pip.conf to 0', not on disk: nothing
+model strict: 3 distinct states, 1 rejected
+  power cut after 'truncate .config/pip/pip.conf to 0', not on disk: nothing
+
+## gdbmtool store; ok = database opens and a is 1 or 2
+warning: mmap on db is not modelled
+0 operations recorded
+model ext4: 1 distinct states, 0 rejected
+model strict: 1 distinct states, 0 rejected
+
+## zip update of an archive; ok = archive tests clean
+7 operations recorded
+model ext4: 16 distinct states, 9 rejected
+  power cut after 'unlink a.zip', not on disk: nothing
+  power cut after 'unlink a.zip', not on disk: write zi8LhjXx [0..59); write zi8LhjXx [59..62); write zi8LhjXx [0..59); write zi8LhjXx [62..155)
+  power cut after 'unlink a.zip', not on disk: write zi8LhjXx [59..62); write zi8LhjXx [0..59); write zi8LhjXx [62..155)
+  power cut after 'unlink a.zip', not on disk: write zi8LhjXx [0..59); write zi8LhjXx [62..155)
+model strict: 17 distinct states, 10 rejected
+  power cut after 'unlink a.zip', not on disk: nothing
+  power cut after 'unlink a.zip', not on disk: creat zi8LhjXx
+  power cut after 'unlink a.zip', not on disk: write zi8LhjXx [0..59); write zi8LhjXx [59..62); write zi8LhjXx [0..59); write zi8LhjXx [62..155)
+  power cut after 'unlink a.zip', not on disk: write zi8LhjXx [59..62); write zi8LhjXx [0..59); write zi8LhjXx [62..155)
+
+## ssh-keygen -R (known_hosts edit); ok = the other host is still listed
+4 operations recorded
+model ext4: 6 distinct states, 0 rejected
+model strict: 10 distinct states, 2 rejected
+  power cut after 'rename known_hosts.gaI7933hSK -> known_hosts', not on disk: write known_hosts.gaI7933hSK [0..87)
+  power cut after 'rename known_hosts.gaI7933hSK -> known_hosts', not on disk: write known_hosts.gaI7933hSK [0..87); link known_hosts -> known_hosts.old
+
+## openssl genpkey -out; ok = no key file, or a key that loads
+2 operations recorded
+model ext4: 3 distinct states, 1 rejected
+  power cut after 'creat key.pem', not on disk: nothing
+model strict: 3 distinct states, 1 rejected
+  power cut after 'creat key.pem', not on disk: nothing
+
+## shell idiom: jq > tmp && mv tmp file; ok = file parses
+3 operations recorded
+model ext4: 4 distinct states, 0 rejected
+model strict: 5 distinct states, 1 rejected
+  power cut after 'rename tmp -> conf.json', not on disk: write tmp [0..13)
+

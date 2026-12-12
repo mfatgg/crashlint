@@ -1,0 +1,4 @@
+DuckDB 2.0.1
+C: wal present: True
+c.db: opens, 1 row(s)
+t.db: Corrupt database file: computed checksum 4605256600583878437 does not match stored checksum 13359135811769492192 in block at location 12288

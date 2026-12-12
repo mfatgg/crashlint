@@ -1,0 +1,81 @@
+## control: Python json.dump to open(path,'w')
+high   TRUNCATE-REWRITE  conf.json: opened with O_TRUNC; the old content is gone before the new content is on disk
+
+## control: Python tmp + fsync + replace + dir fsync
+no findings
+
+## control: Node fs.writeFileSync
+high   TRUNCATE-REWRITE  conf.json: opened with O_TRUNC; the old content is gone before the new content is on disk
+
+## shell redirect: jq . in > conf.json
+high   TRUNCATE-REWRITE  conf.json: opened with O_TRUNC; the old content is gone before the new content is on disk
+
+## sed -i
+high   RENAME-UNSYNCED   conf: renamed from sed8YufCb before its data was synced (replaces an existing file)
+
+## cp new over old
+high   TRUNCATE-REWRITE  conf: opened with O_TRUNC; the old content is gone before the new content is on disk
+
+## rsync new over old
+high   RENAME-UNSYNCED   conf: renamed from .conf.Xm6lYd before its data was synced (replaces an existing file)
+
+## tar xf (unpack over existing files)
+medium OVERWRITE-INPLACE src/a: existing file is written in place; a crash can leave a mix of old and new data
+
+## vim -es :wq
+high   TRUNCATE-REWRITE  conf: ftruncate on an existing file
+
+## git config --file
+high   RENAME-UNSYNCED   gitconf: renamed from gitconf.lock before its data was synced (replaces an existing file)
+
+## git commit (default core.fsync)
+high   RENAME-UNSYNCED   .git/index: renamed from index.lock before its data was synced (replaces an existing file)
+high   RENAME-UNSYNCED   .git/refs/heads/master: renamed from master.lock before its data was synced (creates the file)
+medium NEW-UNSYNCED      .git/COMMIT_EDITMSG: new file written and never synced
+medium NEW-UNSYNCED      .git/logs/HEAD: new file written and never synced
+medium NEW-UNSYNCED      .git/logs/refs/heads/master: new file written and never synced
+
+## sqlite3 insert (rollback journal)
+medium OVERWRITE-INPLACE db: existing file is written in place; a crash can leave a mix of old and new data
+
+## sqlite3 insert (WAL)
+medium OVERWRITE-INPLACE db: existing file is written in place; a crash can leave a mix of old and new data
+
+## ssh-keygen new host key
+medium NEW-UNSYNCED      ssh_host_ed25519_key: new file written and never synced
+medium NEW-UNSYNCED      ssh_host_ed25519_key.pub: new file written and never synced
+
+## openssl genpkey -out
+medium NEW-UNSYNCED      key.pem: new file written and never synced
+
+## dd of=firmware.bin (download stand-in, no conv=fsync)
+medium NEW-UNSYNCED      firmware.bin: new file written and never synced
+
+## dd of=firmware.bin conv=fsync
+low    DIR-UNSYNCED      firmware.bin: data synced, directory never synced after create or rename
+
+## nano-style editor: ed
+high   TRUNCATE-REWRITE  conf: opened with O_TRUNC; the old content is gone before the new content is on disk
+
+## Python configparser write
+high   TRUNCATE-REWRITE  conf.ini: opened with O_TRUNC; the old content is gone before the new content is on disk
+
+## Python sqlite3 commit
+medium OVERWRITE-INPLACE db: existing file is written in place; a crash can leave a mix of old and new data
+
+## Python shelve
+no findings
+
+## Python pathlib write_text
+high   TRUNCATE-REWRITE  conf: opened with O_TRUNC; the old content is gone before the new content is on disk
+
+## logrotate state file
+low    DIR-UNSYNCED      state: data synced, directory never synced after create or rename
+low    DIR-UNSYNCED      app.log.1: data synced, directory never synced after create or rename
+
+## alsactl store -f
+high   RENAME-UNSYNCED   asound.state: renamed from asound.state.new before its data was synced (replaces an existing file)
+
+## systemd-machine-id-setup --root
+low    DIR-UNSYNCED      root/etc/machine-id: data synced, directory never synced after create or rename
+
