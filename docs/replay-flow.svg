@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14">
+  <title>Power-cut replay: one strace run, a cut after every write, each disk state rebuilt and checked, a list of rejected states as the verdict; example json.dump with 1 of 4 states rejected</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="960" height="380" rx="12" fill="#ffffff"/>
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">One trace, every power cut</text>
+  <text x="24" y="56" fill="#475569">Record a program once, rebuild the disk as it would be after any write, and let a checker judge each state</text>
+
+  <!-- 1 record -->
+  <rect x="20" y="86" width="160" height="120" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="100" y="112" text-anchor="middle" font-weight="700" fill="#0f172a">1. Record</text>
+  <text x="100" y="136" text-anchor="middle" fill="#0f172a" font-size="13">one run under</text>
+  <text x="100" y="154" text-anchor="middle" fill="#0f172a" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">strace -f</text>
+  <text x="100" y="176" text-anchor="middle" fill="#475569" font-size="12">keep open, write,</text>
+  <text x="100" y="192" text-anchor="middle" fill="#475569" font-size="12">rename, fsync, ...</text>
+  <line x1="180" y1="146" x2="208" y2="146" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 2 cut -->
+  <rect x="210" y="86" width="160" height="120" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="290" y="112" text-anchor="middle" font-weight="700" fill="#0f172a">2. Cut</text>
+  <text x="290" y="136" text-anchor="middle" fill="#0f172a" font-size="13">after every write</text>
+  <text x="290" y="160" text-anchor="middle" fill="#475569" font-size="12">writes over 4 KiB are</text>
+  <text x="290" y="176" text-anchor="middle" fill="#475569" font-size="12">cut into 4 KiB pieces</text>
+  <text x="290" y="192" text-anchor="middle" fill="#475569" font-size="12">(torn writes)</text>
+  <line x1="370" y1="146" x2="398" y2="146" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 3 replay -->
+  <rect x="400" y="86" width="160" height="120" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="480" y="112" text-anchor="middle" font-weight="700" fill="#1d4ed8">3. Replay</text>
+  <text x="480" y="136" text-anchor="middle" fill="#0f172a" font-size="13">build each disk state</text>
+  <text x="480" y="160" text-anchor="middle" fill="#475569" font-size="12">model: ext4 defaults,</text>
+  <text x="480" y="176" text-anchor="middle" fill="#475569" font-size="12">strict, or killed</text>
+  <text x="480" y="192" text-anchor="middle" fill="#475569" font-size="12">(kill -9, kernel lives)</text>
+  <line x1="560" y1="146" x2="588" y2="146" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 4 check -->
+  <rect x="590" y="86" width="160" height="120" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="670" y="112" text-anchor="middle" font-weight="700" fill="#0f172a">4. Check</text>
+  <text x="670" y="136" text-anchor="middle" fill="#0f172a" font-size="13">your command</text>
+  <text x="670" y="160" text-anchor="middle" fill="#475569" font-size="12">does the file parse?</text>
+  <text x="670" y="176" text-anchor="middle" fill="#475569" font-size="12">does the database open</text>
+  <text x="670" y="192" text-anchor="middle" fill="#475569" font-size="12">with old or new row?</text>
+  <line x1="750" y1="146" x2="778" y2="146" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 5 verdict -->
+  <rect x="780" y="86" width="160" height="120" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="860" y="112" text-anchor="middle" font-weight="700" fill="#0f172a">5. Verdict</text>
+  <text x="860" y="136" text-anchor="middle" fill="#0f172a" font-size="13">rejected states</text>
+  <text x="860" y="160" text-anchor="middle" fill="#475569" font-size="12">out of all states,</text>
+  <text x="860" y="176" text-anchor="middle" fill="#475569" font-size="12">each with the call</text>
+  <text x="860" y="192" text-anchor="middle" fill="#475569" font-size="12">where power failed</text>
+
+  <!-- example -->
+  <text x="24" y="246" font-weight="700" fill="#0f172a">Example: Python <tspan font-family="ui-monospace, Menlo, Consolas, monospace">json.dump</tspan> to <tspan font-family="ui-monospace, Menlo, Consolas, monospace">open(path, "w")</tspan>, ext4 model</text>
+  <rect x="24" y="262" width="912" height="92" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="44" y="290" fill="#0f172a" font-size="13">2 operations recorded</text>
+  <line x1="200" y1="286" x2="236" y2="286" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <text x="248" y="290" fill="#0f172a" font-size="13">4 distinct states</text>
+  <line x1="372" y1="286" x2="408" y2="286" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <text x="420" y="290" fill="#dc2626" font-size="13" font-weight="700">1 rejected</text>
+  <text x="44" y="322" fill="#475569" font-size="13">power cut after <tspan font-family="ui-monospace, Menlo, Consolas, monospace" fill="#0f172a">truncate conf.json to 0</tspan>, not on disk: nothing</text>
+  <text x="44" y="342" fill="#dc2626" font-size="13">the config file comes back empty</text>
+</svg>

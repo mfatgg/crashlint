@@ -4,6 +4,8 @@ Record one run of a program with `strace` and replay it as if power had
 failed after every write, or as a backup tool would see the folder while
 the program runs. A checker command of your choice runs in every state.
 
+![Power-cut replay: record one run under strace, cut after every write, rebuild each disk state, run the checker, list the rejected states. Example: json.dump to open(path, "w") gives 4 states, 1 rejected: the config file comes back empty](docs/replay-flow.svg)
+
 It is a spike, a few days old. It reproduces known faults quickly; it has
 not yet found one first. Read the limits before you trust a "0 rejected".
 
