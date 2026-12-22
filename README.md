@@ -136,4 +136,4 @@ FUSE file system that drops or tears unsynced writes on command.
 CrashMonkey tests file systems themselves.
 
 ## Licence
-MIT. Written with AI assistance (Claude); measured and checked by the author.
+MIT.
