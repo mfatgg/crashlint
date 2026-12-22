@@ -9,6 +9,9 @@ the program runs. A checker command of your choice runs in every state.
 It is a spike, a few days old. It reproduces known faults quickly; it has
 not yet found one first. Read the limits before you trust a "0 rejected".
 
+Write-up with all 39 runs and the write costs in flash:
+[One strace, every power cut](https://asknau.com/en/tech-blog/2026/12/12/power-cut-replay/).
+
 Needs Linux, strace and Python 3 (standard library only).
 
     python3 powercut.py  -w DIR -c 'CHECK' -- command [args]   # power cut after every write
